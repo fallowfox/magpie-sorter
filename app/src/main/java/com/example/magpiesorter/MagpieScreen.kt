@@ -35,6 +35,7 @@ import com.example.magpiesorter.ui.theme.Collections
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material3.ExperimentalMaterial3Api
+import com.example.magpiesorter.ui.theme.CreateCollection
 
 /**
  * enum values that represent the screens in the app
@@ -42,6 +43,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 enum class MagpieScreen(@StringRes val title: Int) {
     Home(title = R.string.screen_home),
     Collections(title = R.string.screen_collections),
+    CreateCollection(title=R.string.screen_createcol)
 }
 
 /**
@@ -100,17 +102,32 @@ fun MagpieAppNav(
                 .fillMaxSize()
                 .padding(innerPadding)
         ) {
-            //home
+            //routes for the home page
             composable(route = MagpieScreen.Home.name) {
                 MagpieHome(
                     onCollectionsClicked = {
                         navController.navigate(MagpieScreen.Collections.name)
+                    },
+                    onCreateCollectionsClicked = {
+                        navController.navigate(route = MagpieScreen.CreateCollection.name)
                     }
                 )
             }
 
+            //destination for collections page
             composable(route = MagpieScreen.Collections.name) {
                 Collections()
+            }
+
+            //create collections destination which goes back a page
+            // when collection is created (for now)
+            composable(route = MagpieScreen.CreateCollection.name){
+                CreateCollection(
+                    add = { newCollection ->
+                        navController.popBackStack()
+                    }
+                )
+
             }
         }
     }

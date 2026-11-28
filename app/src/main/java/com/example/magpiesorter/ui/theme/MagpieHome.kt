@@ -10,12 +10,17 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import com.example.magpiesorter.R
 import com.example.magpiesorter.MagpieScreen
+import androidx.compose.foundation.layout.Arrangement
 
 @Composable
-fun MagpieHome(onCollectionsClicked: () -> Unit = {},modifier: Modifier = Modifier){
-    Column(modifier = modifier, horizontalAlignment = Alignment.CenterHorizontally){
+fun MagpieHome(onCollectionsClicked: () -> Unit = {},
+               onCreateCollectionsClicked: () -> Unit = {},
+               modifier: Modifier = Modifier){
+    Column(modifier = modifier,
+           horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center){
         Button(
-            onClick = {}
+            onClick = onCreateCollectionsClicked
         ){
             Text(text= stringResource(R.string.welcome))
         }
