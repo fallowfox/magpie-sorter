@@ -1,4 +1,5 @@
 package com.example.magpiesorter
+import com.example.magpiesorter.ui.theme.MagpieViewModel
 
 import android.content.Context
 import android.content.Intent
@@ -77,8 +78,10 @@ fun MagpieAppBar(
 }
 @Composable
 fun MagpieAppNav(
+    viewModel: MagpieViewModel = viewModel(),
     navController: NavHostController = rememberNavController()
 ) {
+    val uiState by viewModel.uiState.collectAsState()
     // Get current back stack entry
     val backStackEntry by navController.currentBackStackEntryAsState()
     // Get the name of the current screen
@@ -116,7 +119,7 @@ fun MagpieAppNav(
 
             //destination for collections page
             composable(route = MagpieScreen.Collections.name) {
-                Collections()
+                Collections(collectionList = uiState.collections)
             }
 
             //create collections destination which goes back a page
@@ -124,6 +127,7 @@ fun MagpieAppNav(
             composable(route = MagpieScreen.CreateCollection.name){
                 CreateCollection(
                     add = { newCollection ->
+                        viewModel.addCollection(newCollection)
                         navController.popBackStack()
                     }
                 )
