@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "470197730819",
+    "firebase_url": "https://magpiesorter-default-rtdb.europe-west1.firebasedatabase.app",
+    "project_id": "magpiesorter",
+    "storage_bucket": "magpiesorter.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:470197730819:android:326441e5241f7fa3131836",
+        "android_client_info": {
+          "package_name": "com.example.magpiesorter"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCWzjeBrz8muFpplYvTMwAPJCtNqFoLBRE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
