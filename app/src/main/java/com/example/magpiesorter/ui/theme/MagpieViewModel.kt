@@ -1,24 +1,53 @@
 package com.example.magpiesorter.ui.theme
 
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.ViewModelProvider.AndroidViewModelFactory.Companion.APPLICATION_KEY
+import androidx.lifecycle.viewModelScope
+import androidx.lifecycle.viewmodel.initializer
+import androidx.lifecycle.viewmodel.viewModelFactory
+import com.example.magpiesorter.MagpieApplication
+import com.example.magpiesorter.data.MagpieRepository
+import com.example.magpiesorter.model.Collection
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.update
-import com.example.magpiesorter.model.Collection
-import androidx.lifecycle.ViewModel
+import kotlinx.coroutines.launch
+class MagpieViewModel(
+    private val repository: MagpieRepository
+) : ViewModel() {
 
-
-class MagpieViewModel : ViewModel() {
     private val _uiState = MutableStateFlow(MagpieUiState())
-
-    // Public immutable state observed by UI
     val uiState: StateFlow<MagpieUiState> = _uiState.asStateFlow()
 
+    init {
+        // Collect repository updates and map to UI state
+        viewModelScope.launch {
+            repository.collections.collect { collectionList ->
+                _uiState.value = MagpieUiState(collections = collectionList)
+            }
+        }
+    }
+
+    fun loadUserCollections(userName: String) {
+        viewModelScope.launch {
+            repository.updateUserName(userName)
+            repository.loadUserCollections(userName)
+        }
+    }
+
     fun addCollection(newCollection: Collection) {
-        _uiState.update { currentState ->
-            currentState.copy(
-                collections = currentState.collections + newCollection
-            )
+        viewModelScope.launch {
+            repository.addCollection(newCollection)
+        }
+    }
+
+    companion object {
+        val Factory: ViewModelProvider.Factory = viewModelFactory {
+            initializer {
+                val application = (this[APPLICATION_KEY] as MagpieApplication)
+                MagpieViewModel(repository = application.container.magpieRepository)
+            }
         }
     }
 }

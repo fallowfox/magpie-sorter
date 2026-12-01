@@ -1,17 +1,12 @@
 package com.example.magpiesorter
-import com.example.magpiesorter.ui.theme.MagpieViewModel
 
-import android.content.Context
-import android.content.Intent
 import androidx.annotation.StringRes
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ArrowBack
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -19,11 +14,10 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
@@ -31,12 +25,10 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
-import com.example.magpiesorter.ui.theme.MagpieHome
 import com.example.magpiesorter.ui.theme.Collections
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowBack
-import androidx.compose.material3.ExperimentalMaterial3Api
 import com.example.magpiesorter.ui.theme.CreateCollection
+import com.example.magpiesorter.ui.theme.MagpieHome
+import com.example.magpiesorter.ui.theme.MagpieViewModel
 
 /**
  * enum values that represent the screens in the app
@@ -78,10 +70,17 @@ fun MagpieAppBar(
 }
 @Composable
 fun MagpieAppNav(
-    viewModel: MagpieViewModel = viewModel(),
+    viewModel: MagpieViewModel = viewModel(factory = MagpieViewModel.Factory),
     navController: NavHostController = rememberNavController()
 ) {
     val uiState by viewModel.uiState.collectAsState()
+
+    val currentUserName = "testuser"
+
+    // 2. Fetch user collections from Firebase when app launches
+    LaunchedEffect(currentUserName) {
+        viewModel.loadUserCollections(currentUserName)
+    }
     // Get current back stack entry
     val backStackEntry by navController.currentBackStackEntryAsState()
     // Get the name of the current screen

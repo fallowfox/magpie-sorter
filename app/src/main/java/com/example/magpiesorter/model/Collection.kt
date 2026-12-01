@@ -1,8 +1,7 @@
 package com.example.magpiesorter.model
+import kotlinx.serialization.Serializable
 
-import androidx.annotation.DrawableRes
-import androidx.annotation.StringRes
-
+@Serializable
 data class Collection(
     val name: String,
     val id: Int,
