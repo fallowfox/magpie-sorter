@@ -28,6 +28,7 @@ import androidx.compose.ui.unit.dp
 import androidx.core.content.pm.ShortcutInfoCompat
 import com.example.magpiesorter.model.Collection
 
+// displays individual item
 @Composable
 fun CollectionCard(
     collection: Collection,
@@ -50,6 +51,7 @@ fun CollectionCard(
     }
 }
 
+// creates list of collections
 @Composable
 fun CollectionsList(collectionList: List<Collection>, modifier: Modifier = Modifier) {
     LazyColumn(modifier = modifier) {
@@ -64,6 +66,7 @@ fun CollectionsList(collectionList: List<Collection>, modifier: Modifier = Modif
         }
     }
 
+//displays collection list
 @Composable
 fun displayList(collectionList: List<Collection>){
     val layoutDirection = LocalLayoutDirection.current
@@ -84,7 +87,7 @@ fun displayList(collectionList: List<Collection>){
     }
 }
 
-//random collection just for my preview
+//random collection just for my preview/testing
 @Preview
 @Composable
 fun CollectionCardPreview() {

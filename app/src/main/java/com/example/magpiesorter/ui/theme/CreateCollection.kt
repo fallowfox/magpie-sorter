@@ -28,12 +28,13 @@ fun CreateCollection(modifier: Modifier = Modifier, add: (Collection) -> Unit) {
             value = collectionName,
             onValueChange = { collectionName = it },
             label = { Text("Enter collection name: ") },
-            modifier = modifier
+            modifier = modifier,
         )
         Button(
             onClick = {
+                val filledCollectionName = collectionName.ifBlank{ "Default Collection" }
                 val newCollection = Collection(
-                        name = collectionName,
+                        name = filledCollectionName,
                         id = 0
                     )
                 add(newCollection)
