@@ -13,6 +13,8 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import com.example.magpiesorter.model.Item
+
 class MagpieViewModel(
     private val repository: MagpieRepository
 ) : ViewModel() {
@@ -39,6 +41,13 @@ class MagpieViewModel(
     fun addCollection(newCollection: Collection) {
         viewModelScope.launch {
             repository.addCollection(newCollection)
+        }
+    }
+
+    fun addItemToCollection(collectionId: Int, itemName: String) {
+        if (itemName.isBlank()) return
+        viewModelScope.launch {
+            repository.addItemToCollection(collectionId, Item(name = itemName.trim()))
         }
     }
 

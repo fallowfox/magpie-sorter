@@ -7,6 +7,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import network.MagpieApiService
+import com.example.magpiesorter.model.Item
 
 /**
  * Interface defining operations for managing user collections.
@@ -18,6 +19,9 @@ interface MagpieRepository {
     fun updateUserName(name: String)
     suspend fun loadUserCollections(name: String)
     suspend fun addCollection(collection: Collection)
+
+    suspend fun addItemToCollection(collectionId: Int, item: Item)
+
     suspend fun saveCollections(userName: String, collections: List<Collection>)
     fun reset()
 }
@@ -47,6 +51,18 @@ class DefaultMagpieRepository : MagpieRepository {
 
     override suspend fun saveCollections(userName: String, collections: List<Collection>) {
         _collections.value = collections
+    }
+
+    override suspend fun addItemToCollection(collectionId: Int, item: Item) {
+        val updatedList = _collections.value.map { col ->
+            if (col.id == collectionId) {
+                col.copy(items = col.items + item)
+            } else {
+                col
+            }
+        }
+        _collections.value = updatedList
+
     }
 
     override fun reset() {
@@ -110,6 +126,26 @@ class NetworkMagpieRepository(
                 apiService.saveUserCollections(userName = key, collections = collections)
             } catch (e: Exception) {
                 Log.e("MagpieRepo", "Failed to save collections for $key", e)
+            }
+        }
+    }
+
+    override suspend fun addItemToCollection(collectionId: Int, item: Item) {
+        val updatedList = _collections.value.map { col ->
+            if (col.id == collectionId) {
+                col.copy(items = col.items + item)
+            } else {
+                col
+            }
+        }
+        _collections.value = updatedList
+
+        val key = sanitizeFirebaseKey(_userName.value)
+        if (key.isNotEmpty()) {
+            try {
+                apiService.saveUserCollections(userName = key, collections = updatedList)
+            } catch (e: Exception) {
+                Log.e("MagpieRepo", "Failed to save collection items for $key", e)
             }
         }
     }

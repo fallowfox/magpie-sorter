@@ -5,5 +5,5 @@ import kotlinx.serialization.Serializable
 data class Collection(
     val name: String,
     val id: Int,
-    val items: MutableList<Item> = mutableListOf()
+    val items: List<Item> = emptyList()
 )

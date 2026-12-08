@@ -35,7 +35,7 @@ fun CreateCollection(modifier: Modifier = Modifier, add: (Collection) -> Unit) {
                 val filledCollectionName = collectionName.ifBlank{ "Default Collection" }
                 val newCollection = Collection(
                         name = filledCollectionName,
-                        id = 0
+                        id = (System.currentTimeMillis() % 1000000).toInt()
                     )
                 add(newCollection)
                 collectionName =""

@@ -6,4 +6,6 @@
     <string name="screen_home">Home</string>
     <string name="screen_createcol">Create Collection</string>
     <string name="screen_collections">Collections</string>
+    <string name="screen_add_item">Add Item</string>
+    <string name="add_item_button">Add Item to Collection</string>
 </resources>
