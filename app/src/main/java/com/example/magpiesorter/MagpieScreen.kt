@@ -32,6 +32,7 @@ import com.example.magpiesorter.ui.theme.MagpieViewModel
 import com.example.magpiesorter.ui.theme.AddItemScreen
 import androidx.navigation.NavType
 import androidx.navigation.navArgument
+import com.example.magpiesorter.ui.theme.ViewCollectionDetailScreen
 
 /**
  * enum values that represent the screens in the app
@@ -40,7 +41,8 @@ enum class MagpieScreen(@StringRes val title: Int) {
     Home(title = R.string.screen_home),
     Collections(title = R.string.screen_collections),
     CreateCollection(title=R.string.screen_createcol),
-    AddItem(title = R.string.screen_add_item)
+    AddItem(title = R.string.screen_add_item),
+    CollectionDetail(title = R.string.screen_collection_detail)
 }
 
 /**
@@ -114,11 +116,18 @@ fun MagpieAppNav(
             //routes for the home page
             composable(route = MagpieScreen.Home.name) {
                 MagpieHome(
+                    collections = uiState.collections,
                     onCollectionsClicked = {
                         navController.navigate(MagpieScreen.Collections.name)
                     },
                     onCreateCollectionsClicked = {
                         navController.navigate(route = MagpieScreen.CreateCollection.name)
+                    },
+                    onCollectionClick = { clickedCollection ->
+                        navController.navigate("${MagpieScreen.CollectionDetail.name}?collectionId=${clickedCollection.id}")
+                    },
+                    onAddItemClick = { clickedCollection ->
+                        navController.navigate("${MagpieScreen.AddItem.name}?collectionId=${clickedCollection.id}")
                     }
                 )
             }
@@ -127,9 +136,9 @@ fun MagpieAppNav(
             composable(route = MagpieScreen.Collections.name) {
                 Collections(
                     collectionList = uiState.collections,
-                    //onCollectionClick = { clickedCollection ->
-                       // navController.navigate("${MagpieScreen.AddItem.name}?collectionId=${clickedCollection.id}")
-                        //}
+                    onCollectionClick = { clickedCollection ->
+                       navController.navigate("${MagpieScreen.CollectionDetail.name}?collectionId=${clickedCollection.id}")
+                        },
                     onAddItemClick = { clickedCollection ->
                         navController.navigate("${MagpieScreen.AddItem.name}?collectionId=${clickedCollection.id}")
                     }
@@ -147,6 +156,24 @@ fun MagpieAppNav(
                 )
 
             }
+            composable(
+                route = "${MagpieScreen.CollectionDetail.name}?collectionId={collectionId}",
+                arguments = listOf(navArgument("collectionId") {
+                    type = NavType.IntType
+                    defaultValue = -1
+                })
+            ) { navBackStackEntry ->
+                val collectionId = navBackStackEntry.arguments?.getInt("collectionId") ?: -1
+                val selectedCollection = uiState.collections.find { it.id == collectionId }
+
+                ViewCollectionDetailScreen(
+                    collection = selectedCollection,
+                    onAddItemClick = { colId ->
+                        navController.navigate("${MagpieScreen.AddItem.name}?collectionId=$colId")
+                    }
+                )
+            }
+
             composable(
                 route = "${MagpieScreen.AddItem.name}?collectionId={collectionId}",
                 arguments = listOf(navArgument("collectionId") {
