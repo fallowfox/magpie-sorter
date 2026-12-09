@@ -9,6 +9,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.example.magpiesorter.model.Collection
+import androidx.compose.runtime.saveable.rememberSaveable
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -24,7 +25,7 @@ fun AddItemScreen(
             )
         }
     var expanded by remember { mutableStateOf(false) }
-    var itemName by remember { mutableStateOf("") }
+    var itemName by rememberSaveable{ mutableStateOf("") }
 
     val selectedCollection = collections.find { it.id == selectedCollectionId }
 
