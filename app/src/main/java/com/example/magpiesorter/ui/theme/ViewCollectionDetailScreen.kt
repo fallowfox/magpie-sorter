@@ -34,6 +34,7 @@ import androidx.compose.material3.Icon
 fun ViewCollectionDetailScreen(
     collection: Collection?,
     onAddItemClick: (collectionId: Int) -> Unit = {},
+    onItemClick: (item: Item) -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     Column(
@@ -66,7 +67,9 @@ fun ViewCollectionDetailScreen(
                     modifier = Modifier.fillMaxSize()
                 ) {
                     items(collection.items) { item ->
-                        ItemSquareCard(item = item)
+                        ItemSquareCard(item = item,
+                        onClick = { onItemClick(item) }
+                        )
                     }
                     item {
                         AddItemSquareCard(
@@ -82,27 +85,30 @@ fun ViewCollectionDetailScreen(
 @Composable
 fun ItemSquareCard(
     item: Item,
+    onClick: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     Card(
+        onClick = onClick,
         modifier = modifier
             .fillMaxWidth()
-            .aspectRatio(1f), // Enforces square 1:1 aspect ratio
+            .aspectRatio(1f),
         colors = CardDefaults.cardColors(
             containerColor = MaterialTheme.colorScheme.primaryContainer
         )
     ) {
-        Box(
+        Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(12.dp),
-            contentAlignment = Alignment.Center
+                .padding(10.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center
         ) {
             Text(
                 text = item.name,
                 style = MaterialTheme.typography.titleMedium,
                 textAlign = TextAlign.Center,
-                maxLines = 3,
+                maxLines = 2,
                 overflow = TextOverflow.Ellipsis
             )
         }

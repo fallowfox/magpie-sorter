@@ -10,4 +10,5 @@
     <string name="screen_add_item">Add Item</string>
     <string name="add_item_button">Add Item to Collection</string>
     <string name="screen_collection_detail">Collection Details</string>
+    <string name="screen_item_detail">Item Details</string>
 </resources>

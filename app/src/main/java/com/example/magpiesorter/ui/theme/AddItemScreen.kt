@@ -10,12 +10,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.example.magpiesorter.model.Collection
 import androidx.compose.runtime.saveable.rememberSaveable
+import com.example.magpiesorter.model.Item
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AddItemScreen(
     collections: List<Collection>,
-    onAddItem: (collectionId: Int, itemName: String) -> Unit,
+    onAddItem: (collectionId: Int, item: Item) -> Unit,
     initialCollectionId: Int? = null,
     modifier: Modifier = Modifier
 ) {
@@ -26,6 +27,11 @@ fun AddItemScreen(
         }
     var expanded by remember { mutableStateOf(false) }
     var itemName by rememberSaveable{ mutableStateOf("") }
+    var condition by rememberSaveable { mutableStateOf("") }
+    var dateAdded by rememberSaveable { mutableStateOf("") }
+    var locationBought by rememberSaveable { mutableStateOf("") }
+    var price by rememberSaveable { mutableStateOf("") }
+
 
     val selectedCollection = collections.find { it.id == selectedCollectionId }
 
@@ -85,11 +91,49 @@ fun AddItemScreen(
                 modifier = Modifier.fillMaxWidth()
             )
 
+            OutlinedTextField(
+                value = condition,
+                onValueChange = { condition = it },
+                label = { Text("Condition") },
+                modifier = Modifier.fillMaxWidth()
+            )
+
+            OutlinedTextField(
+                value = locationBought,
+                onValueChange = { locationBought = it },
+                label = { Text("Location bought") },
+                modifier = Modifier.fillMaxWidth()
+            )
+
+            OutlinedTextField(
+                value = dateAdded,
+                onValueChange = { dateAdded = it },
+                label = { Text("Date collected") },
+                modifier = Modifier.fillMaxWidth()
+            )
+            OutlinedTextField(
+                value = price,
+                onValueChange = { price = it },
+                label = { Text("Price") },
+                modifier = Modifier.fillMaxWidth()
+            )
+
             Button(
                 onClick = {
                     if (selectedCollectionId != -1 && itemName.isNotBlank()) {
-                        onAddItem(selectedCollectionId, itemName)
+                        val newItem = Item(
+                            name = itemName.trim(),
+                            condition = condition.trim(),
+                            dateAdded = dateAdded.trim(),
+                            locationBought = locationBought.trim(),
+                            price = price.trim()
+                        )
+                        onAddItem(selectedCollectionId, newItem)
                         itemName = ""
+                        condition = ""
+                        dateAdded = ""
+                        locationBought = ""
+                        price = ""
                     }
                 },
                 enabled = selectedCollectionId != -1 && itemName.isNotBlank(),

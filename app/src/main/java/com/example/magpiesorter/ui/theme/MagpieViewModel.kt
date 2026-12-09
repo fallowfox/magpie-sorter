@@ -44,13 +44,12 @@ class MagpieViewModel(
         }
     }
 
-    fun addItemToCollection(collectionId: Int, itemName: String) {
-        if (itemName.isBlank()) return
+    fun addItemToCollection(collectionId: Int, item: Item) {
+        if (item.name.isBlank()) return
         viewModelScope.launch {
-            repository.addItemToCollection(collectionId, Item(name = itemName.trim()))
+            repository.addItemToCollection(collectionId, item)
         }
     }
-
     companion object {
         val Factory: ViewModelProvider.Factory = viewModelFactory {
             initializer {
