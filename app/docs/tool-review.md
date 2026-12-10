@@ -4,5 +4,3 @@ The AI code assistance was very helpful when developing Magpie Sorter. It could 
 
 I was careful not to overuse the AI, making sure I understood any code it gave me. I didn’t give it permission to make changes to my files and instead read every line it generated, asking for further explanation when something wasn’t clear or scrapping it completely in some cases. This project showed me that AI can be a good tool to help speed up development and fix errors but that it needs clear guidance or else it will break more than it fixes. 
 
-Some prompt examples
-- 
