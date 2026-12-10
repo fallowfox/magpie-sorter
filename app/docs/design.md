@@ -7,15 +7,18 @@ Core functionalities (200)
 - The app has multiple screens, including a screen to view collections and screens to update them (basic ui)
 - The user can choose to create a collection, manage collections, add items (basic interactivity)
 - No data is lost when the screen changes orientation (state management)
-- Lazy columns used to display collections and items
-- The can go back from all screens, navigate between add collection, view collections and creating collections
-- Collections and items are saved to the user within Firebase and are maintained when the app is closed
-- The user can't create an empty collection, a default name is asigned (error handling)
+- Lazy columns used to display collections and items (lists in ui)
+- the app uses view models, ui state and stateflow to control where data goes and what is displayed (state management)
+- The can go back from all screens, navigate between add collection, view collections and creating collections (multi screen navigation)
+- Collections and items are saved to the user within Firebase and are maintained when the app is closed (internet)
+- The user can't create an empty collection, a default name is assigned (error handling)
 
 
 
 
 UI/UX design (250 words)
+wireframes
+- initial wireframes for main pages can be viewed in the wireframes folder
 
 Compose UI Structure
 - Two buttons will be used on the homescreen for the user to begin navigating
@@ -65,7 +68,7 @@ Dataflow for creating a collection
 
 
 - Navigation and Resilience
-Primary Composable Destinations:
+Primary composable destinations:
 - Home (`MagpieScreen.Home`): App home screen (`MagpieHome`)  buttons to start or manage collections.
 - Collections (`MagpieScreen.Collections`). Full list view (`Collections`) displaying all user collections in a scrollable list.
 - Create Collection (`MagpieScreen.CreateCollection`). Form view (`CreateCollection`) for creating a new collection.
